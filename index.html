@@ -51,7 +51,7 @@
 <section class="hero" id="inicio">
   <div class="hero-media"><img src="assets/portada.webp" alt="Movimiento de tierras y banqueo en ladera" fetchpriority="high"></div>
   <div class="hero-in">
-    <div class="hero-kicker">Pavimentos · Geotecnia · Vialidad · Infraestructura digital</div>
+    <div class="hero-kicker acro"><span><b>PAV</b>imentos</span><span>·</span><span><b>V</b>ialidad</span><span>·</span><span><b>ING</b>eniería</span></div>
     <h1><span class="l"><span>Ingeniería</span></span><span class="l"><span>para decisiones</span></span><span class="l"><span>de <em>infraestructura.</em></span></span></h1>
     <p class="hero-sub">Integramos pavimentos, geotecnia, vialidad, modelación digital y análisis de datos
       para transformar información técnica en decisiones confiables. Evaluamos, diseñamos, monitoreamos y
@@ -64,10 +64,10 @@
       <span>Desplazar</span><i></i>
     </div>
     <div class="hero-meta">
-      <div>Base de operación<b>Tegucigalpa, Honduras</b></div>
-      <div>Normativas y metodologías<b>AASHTO · ASTM · FAA · FHWA · SUPERPAVE · Asphalt Institute · HDM-4 · ACPA · FEM</b></div>
+      <div>Base de operación<b>Honduras · Centroamérica</b></div>
+      <div>Normativas y metodologías<b>AASHTO · ASTM · FAA · FHWA · SUPERPAVE · Asphalt Institute · HDM-4 · ACPA · FEM · SIECA</b></div>
       <div>Capacidades<b>Pavimentos · Geotecnia · Infraestructura · Monitoreo e instrumentación ·
-        Modelación dinámica de tráfico</b></div>
+        Modelación dinámica de tráfico · Gestión de infraestructura</b></div>
     </div>
   </div>
 </section>
@@ -226,9 +226,7 @@
           <i>i</i>
           <span>Modelo demostrativo con fines ilustrativos. En la práctica, el diseño considera tránsito,
             caracterización geotécnica, drenaje, clima, materiales disponibles, desempeño esperado y
-            normativa aplicable. Resuelto con la ecuación AASHTO 1993 (a<sub>1</sub> 0,44 ·
-            a<sub>2</sub> 0,14 · a<sub>3</sub> 0,11, confiabilidad 90 %); los espesores están a escala
-            real. <b>No sustituye un diseño.</b></span>
+            normativa aplicable.</span>
         </div>
       </div>
     </div>
@@ -292,7 +290,7 @@
     <div class="scrolly-media">
       <img src="assets/geo-ladera.webp" alt="Ladera natural" id="sc-img-0" class="on">
       <img src="assets/mdt_poster.jpg" alt="Modelo digital del terreno" id="sc-img-1">
-      <img src="assets/pav-plataforma.webp" alt="Trazado y estructura" id="sc-img-2">
+      <img src="assets/geo-via.webp" alt="Trazado y estructura" id="sc-img-2">
       <div class="scrolly-tag" id="sc-tag">FASE 01 · RECONOCIMIENTO</div>
     </div>
     <div class="scrolly-pasos">
@@ -441,11 +439,8 @@
         </picture>
         <figcaption><b>APLT</b> · Automated Plate Load Test</figcaption>
         <p class="fwd-foto-nota">El FWD entrega la forma de la cuenca: cómo se reparte la deformación
-          con la distancia al punto de carga. El APLT aplica una carga estática sobre una placa
+          con la distancia al punto de carga. El APLT aplica una carga cíclica sobre una placa
           circular y mide el asentamiento en ese punto.</p>
-        <p class="fwd-foto-nota">Los dos ensayos se complementan: juntos separan la rigidez de la
-          carpeta de la del terreno de fundación, que es lo que decide si el refuerzo va arriba o
-          abajo.</p>
       </figure>
     </div>
 
@@ -515,14 +510,12 @@
     <div class="sec-head rv">
       <div class="eyebrow">Escala de operación</div>
       <h2>Los números que<br>podemos sostener.</h2>
-      <p class="lead">Cifras de orden de magnitud sobre la operación acumulada de la firma. No son
-        totales auditados: describen el volumen de trabajo que respalda cada línea de servicio.</p>
     </div>
     <div class="metricas rv">
       <div class="metrica"><div class="v">+100</div><div class="t">Proyectos entregados</div><div class="s">Obras y estudios</div></div>
       <div class="metrica"><div class="v">+500<em>km</em></div><div class="t">Analizados o diseñados</div><div class="s">Red vial</div></div>
-      <div class="metrica"><div class="v">+20</div><div class="t">Clientes atendidos</div><div class="s">Sector público y privado</div></div>
-      <div class="metrica"><div class="v">6</div><div class="t">Áreas de especialización</div><div class="s">De pavimentos a lo digital</div></div>
+      <div class="metrica"><div class="v">+20</div><div class="t">Clientes / empresas</div><div class="s">Sector público y privado</div></div>
+      <div class="metrica"><div class="v">6</div><div class="t">Áreas de especialización</div><div class="s">Multidisciplinar</div></div>
     </div>
   </div>
 </section>
@@ -549,12 +542,13 @@
         <div>
           <label for="t">Tipo de proyecto</label>
           <select id="t">
-            <option>Evaluación de pavimento</option>
-            <option>Diseño de pavimento aeroportuario</option>
-            <option>Geotecnia y estabilidad de taludes</option>
-            <option>Topografía con dron / MDT</option>
-            <option>Estudio de tráfico o impacto vial</option>
-            <option>Gestión de infraestructura</option>
+            <option>Pavimentos</option>
+            <option>Modelación de tráfico</option>
+            <option>Geotecnia</option>
+            <option>Monitoreo estructural o geotécnico</option>
+            <option>Supervisión</option>
+            <option>Control de calidad</option>
+            <option>Otro</option>
           </select>
         </div>
         <div><label for="m">Mensaje</label><textarea id="m" placeholder="Ubicación, alcance y plazo estimado"></textarea></div>

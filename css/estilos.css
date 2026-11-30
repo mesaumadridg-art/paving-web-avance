@@ -130,6 +130,8 @@ header.nav{
   font-family:var(--f-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;
   color:var(--signal);margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .hero-kicker::before{content:'';width:38px;height:1px;background:var(--signal);display:block}
+.hero-kicker.acro{text-transform:none;letter-spacing:.1em;color:#D8DFE4}
+.hero-kicker.acro b{color:var(--signal);font-weight:600}
 .hero h1{max-width:20ch}
 .hero h1 em{font-style:normal;color:var(--signal)}
 .hero-sub{margin-top:18px;max-width:52ch;color:#E7ECF2;font-size:clamp(15px,1.4vw,17.5px);line-height:1.5}
