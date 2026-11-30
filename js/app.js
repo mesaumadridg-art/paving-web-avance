@@ -219,3 +219,17 @@ document.querySelector('.burger').addEventListener('click', () => {
   }, { threshold: 0.12 });
   grupos.forEach(g => io.observe(g));
 })();
+
+  /* la cabecera se encoge al bajar y vuelve al subir */
+  (function () {
+    var cab = document.querySelector('header.nav');
+    if (!cab) return;
+    var chico = false, umbralAbajo = 70, umbralArriba = 30;
+    function revisar() {
+      var y = window.scrollY || window.pageYOffset;
+      if (!chico && y > umbralAbajo) { chico = true; cab.classList.add('chico'); }
+      else if (chico && y < umbralArriba) { chico = false; cab.classList.remove('chico'); }
+    }
+    revisar();
+    window.addEventListener('scroll', revisar, { passive: true });
+  })();
