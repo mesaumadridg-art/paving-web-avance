@@ -230,11 +230,15 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .calc-note i{font-style:normal;color:var(--signal-deep);font-weight:700}
 
 /* ---------- visor MDT ---------- */
-.visor{position:relative;margin-top:10px;background:#0A0F16;border:1px solid rgba(255,255,255,.12);
+.visor{position:relative;margin-top:10px;background:#0A0F16;border:1px solid rgba(255,255,255,.09);
   overflow:hidden}
-.visor video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#0A0F16}
+.visor video{width:100%;display:block;aspect-ratio:1920/999;object-fit:cover;background:#0A0F16;
+  -webkit-mask-image:radial-gradient(128% 108% at 50% 50%,#000 58%,rgba(0,0,0,.55) 82%,transparent 100%);
+  mask-image:radial-gradient(128% 108% at 50% 50%,#000 58%,rgba(0,0,0,.55) 82%,transparent 100%)}
 .visor-hud{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,15,22,.55) 0%,transparent 26%,transparent 68%,rgba(10,15,22,.86) 100%)}
+  background:
+    radial-gradient(118% 88% at 50% 46%,transparent 48%,rgba(9,13,19,.62) 88%,rgba(9,13,19,.9) 100%),
+    linear-gradient(180deg,rgba(10,15,22,.55) 0%,transparent 26%,transparent 68%,rgba(10,15,22,.86) 100%)}
 .visor-tags{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;gap:8px;flex-wrap:wrap}
 .visor-tags span{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
   color:#DCE3EA;background:rgba(10,15,22,.6);border:1px solid rgba(255,255,255,.18);padding:5px 9px}
