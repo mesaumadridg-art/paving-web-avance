@@ -253,6 +253,10 @@ document.querySelector('.burger').addEventListener('click', () => {
       });
       grupos.forEach(function (g) {
         g.items.forEach(function (d, i) {
+          if (d.hasAttribute('data-cerrado')) {
+            if (!d.dataset.tocado) { d.open = false; d.dataset.tocado = '1'; }
+            return;
+          }
           if (!d.dataset.tocado) { d.open = (i === 0); d.dataset.tocado = '1'; }
         });
       });
@@ -286,4 +290,43 @@ document.querySelector('.burger').addEventListener('click', () => {
     aplicar();
     if (compacto.addEventListener) compacto.addEventListener('change', aplicar);
     else if (compacto.addListener) compacto.addListener(aplicar);
+  })();
+
+  /* ---------- visor de fotos de la galería ---------- */
+  (function () {
+    var visor = document.getElementById('visorFoto');
+    if (!visor || typeof visor.showModal !== 'function') return;
+    var img = visor.querySelector('img');
+    var cap = visor.querySelector('figcaption');
+    var cerrar = visor.querySelector('.cerrar');
+    var pista = visor.querySelector('.pista');
+
+    function abrir(f) {
+      var foto = f.querySelector('img');
+      if (!foto) return;
+      img.classList.remove('zoom');
+      pista.textContent = 'Toca la foto para ampliar \u00b7 desliza para recorrer';
+      img.src = foto.currentSrc || foto.src;
+      img.alt = foto.alt || '';
+      cap.textContent = (f.querySelector('figcaption') || {}).textContent || '';
+      visor.showModal();
+    }
+
+    [].slice.call(document.querySelectorAll('.gal .foto')).forEach(function (f) {
+      f.addEventListener('click', function () { abrir(f); });
+      f.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(f); }
+      });
+    });
+
+    img.addEventListener('click', function () { img.classList.toggle('zoom'); });
+    img.addEventListener('click', function () {
+      pista.textContent = img.classList.contains('zoom')
+        ? 'Desliza para recorrer \u00b7 toca para volver'
+        : 'Toca la foto para ampliar \u00b7 desliza para recorrer';
+    });
+    cerrar.addEventListener('click', function () { img.classList.remove('zoom'); visor.close(); });
+    visor.addEventListener('click', function (e) {
+      if (e.target === visor) visor.close();
+    });
   })();

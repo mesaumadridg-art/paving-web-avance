@@ -832,3 +832,47 @@ html{scrollbar-color:rgba(16,28,44,.3) transparent;scrollbar-width:thin}
     text-decoration-thickness:1px;text-decoration-style:dotted}
   .seguir-btn:hover{opacity:1}
 }
+
+/* ---------- normativas, plegadas bajo capacidades ---------- */
+.normas{margin-top:14px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.035);padding:clamp(22px,2.6vw,32px)}
+.normas .n{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;color:var(--signal)}
+.normas h3{margin:9px 0 12px;font-size:clamp(19px,2vw,23px);color:#fff}
+.normas p{font-size:14px;color:#AEB8C3;line-height:1.58;margin-bottom:15px;max-width:64ch}
+.normas-lista span{font-size:10.5px}
+
+/* ---------- visor de fotos de la galeria ---------- */
+.gal .foto{cursor:zoom-in}
+.gal .foto .lupa{position:absolute;top:9px;right:9px;width:26px;height:26px;
+  display:none;place-items:center;background:rgba(0,0,0,.62);
+  border:1px solid rgba(255,255,255,.4);border-radius:2px;z-index:3}
+.gal .foto .lupa::before,.gal .foto .lupa::after{content:"";position:absolute;
+  background:#fff;left:50%;top:50%;transform:translate(-50%,-50%)}
+.gal .foto .lupa::before{width:11px;height:1.4px}
+.gal .foto .lupa::after{width:1.4px;height:11px}
+dialog.visor-foto{border:0;padding:0;background:none;margin:auto;inset:0;
+  width:fit-content;max-width:96vw;max-height:96vh;overflow:visible}
+dialog.visor-foto figure{margin:0;display:grid;justify-items:center}
+dialog.visor-foto::backdrop{background:rgba(3,6,9,.94)}
+dialog.visor-foto .marco{max-width:92vw;max-height:74vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none}
+dialog.visor-foto .marco::-webkit-scrollbar{display:none}
+dialog.visor-foto img{display:block;max-width:100%;height:auto;margin:0 auto;
+  border-radius:2px;cursor:zoom-in;transition:width .28s ease}
+dialog.visor-foto img.zoom{width:240%;max-width:none;cursor:zoom-out}
+dialog.visor-foto figcaption{margin:14px auto 0;max-width:min(92vw,720px);color:#fff;
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  text-align:center;line-height:1.6}
+dialog.visor-foto .pista{margin:9px 0 0;text-align:center;color:rgba(255,255,255,.55);
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+dialog.visor-foto .cerrar{position:fixed;top:14px;right:14px;width:52px;height:52px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.34);background:rgba(0,0,0,.5);color:#fff;
+  font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+dialog.visor-foto .cerrar:hover{background:rgba(255,255,255,.14)}
+
+@media (max-width:760px){
+  .normas{padding:0}
+  .normas>p,.normas>.caps{padding:0 16px}
+  .normas>.caps{padding-bottom:16px}
+  .gal .foto .lupa{display:grid}
+}

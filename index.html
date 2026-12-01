@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=202611300015">
+<link rel="stylesheet" href="css/estilos.css?v=202612010745">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -64,8 +64,6 @@
       <span>Desplazar</span><i></i>
     </div>
     <div class="hero-meta">
-      <div>Base de operación<b>Honduras · Centroamérica</b></div>
-      <div>Normativas y metodologías<b>AASHTO · ASTM · FAA · FHWA · SUPERPAVE · Asphalt Institute · HCM · ISO-HDM4 · TRL · TRB · BS-EN · ACPA · FEM · SIECA</b></div>
       <div>Capacidades<b>Pavimentos · Geotecnia · Infraestructura · Monitoreo e instrumentación ·
         Modelación dinámica de tráfico · Gestión de infraestructura</b></div>
     </div>
@@ -233,10 +231,23 @@
         </div>
       </details>
     </div>
-  </div>
-</section>
 
-<!-- ============ CALCULADOR ============ -->
+    <details class="normas acordeon rv" data-cerrado>
+      <summary>
+        <div class="n">NORMATIVAS Y METODOLOGÍAS</div>
+        <h3>Con qué trabajamos</h3>
+        <span class="plegar" aria-hidden="true"></span>
+      </summary>
+      <p>Nuestros análisis y diseños se apoyan en los estándares y metodologías de referencia
+        internacional para pavimentos, geotecnia, tránsito e infraestructura.</p>
+      <div class="caps normas-lista">
+        <span>AASHTO</span><span>ASTM</span><span>FAA</span><span>FHWA</span><span>SUPERPAVE</span>
+        <span>Asphalt Institute</span><span>HCM</span><span>ISO-HDM4</span><span>TRL</span>
+        <span>TRB</span><span>BS-EN</span><span>ACPA</span><span>FEM</span><span>SIECA</span>
+      </div>
+    </details>
+  </div>
+</section><!-- ============ CALCULADOR ============ -->
 <section id="diseno" class="topo-light">
   <div class="wrap">
     <div class="sec-head rv">
@@ -525,28 +536,33 @@
         optimizadas, orientadas al desempeño de largo plazo.</p>
     </div>
     <div class="gal rv">
-      <figure class="foto g-a">
+      <figure tabindex="0" role="button" class="foto g-a">
         <img src="assets/pav-nocturno.webp" alt="Pavimentación nocturna con extendedora y rodillo" loading="lazy">
+        <span class="lupa" aria-hidden="true"></span>
         <span class="tag">Pavimentos</span>
         <figcaption>Diseño y asesoría técnica en pavimentos aeroportuarios.</figcaption>
       </figure>
-      <figure class="foto g-b">
+      <figure tabindex="0" role="button" class="foto g-b">
         <img src="assets/geo-colapso.webp" alt="Colapso del borde de una vía en ladera" loading="lazy">
+        <span class="lupa" aria-hidden="true"></span>
         <span class="tag">Geotecnia</span>
         <figcaption>Laderas inestables.</figcaption>
       </figure>
-      <figure class="foto g-c">
+      <figure tabindex="0" role="button" class="foto g-c">
         <img src="assets/trafico-sensor.webp" alt="Vehículo cruzando sensores neumáticos de aforo" loading="lazy">
+        <span class="lupa" aria-hidden="true"></span>
         <span class="tag">Movilidad</span>
         <figcaption>Aforo vehicular con sensores neumáticos.</figcaption>
       </figure>
-      <figure class="foto g-d">
+      <figure tabindex="0" role="button" class="foto g-d">
         <img src="assets/geo-ladera.webp" alt="Ladera con deslizamiento y excavadora" loading="lazy">
+        <span class="lupa" aria-hidden="true"></span>
         <span class="tag">Geotecnia</span>
         <figcaption>Estabilización de taludes y laderas.</figcaption>
       </figure>
-      <figure class="foto g-e">
+      <figure tabindex="0" role="button" class="foto g-e">
         <img src="assets/pav-tecnicos.webp" alt="Técnicos inspeccionando la superficie de una pista" loading="lazy">
+        <span class="lupa" aria-hidden="true"></span>
         <span class="tag">Pavimentos</span>
         <figcaption>Evaluación y rehabilitación de pavimentos.</figcaption>
       </figure>
@@ -638,9 +654,19 @@
   </div>
 </footer>
 
-<script src="js/app.js?v=202611300015"></script>
-<script src="js/giro2.js?v=202611300015"></script>
-<script src="js/paquete.js?v=202611300015"></script>
-<script src="js/cuenca.js?v=202611300015"></script>
+
+<dialog class="visor-foto" id="visorFoto">
+  <button class="cerrar" type="button" aria-label="Cerrar">&times;</button>
+  <figure>
+    <div class="marco"><img alt=""></div>
+    <figcaption></figcaption>
+  </figure>
+  <p class="pista">Toca la foto para ampliar &middot; desliza para recorrer</p>
+</dialog>
+
+<script src="js/app.js?v=202612010745"></script>
+<script src="js/giro2.js?v=202612010745"></script>
+<script src="js/paquete.js?v=202612010745"></script>
+<script src="js/cuenca.js?v=202612010745"></script>
 </body>
 </html>
