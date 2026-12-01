@@ -237,12 +237,24 @@ document.querySelector('.burger').addEventListener('click', () => {
   /* ---------- lectura compacta en celular ---------- */
   (function () {
     var compacto = window.matchMedia('(max-width: 760px)');
-    var tarjetas = [].slice.call(document.querySelectorAll('details.div-card'));
+    var tarjetas = [].slice.call(document.querySelectorAll('details.acordeon'));
 
     function acordeon() {
-      tarjetas.forEach(function (d, i) {
-        if (!compacto.matches) { d.open = true; delete d.dataset.tocado; return; }
-        if (!d.dataset.tocado) { d.open = (i === 0); d.dataset.tocado = '1'; }
+      if (!compacto.matches) {
+        tarjetas.forEach(function (d) { d.open = true; delete d.dataset.tocado; });
+        return;
+      }
+      var grupos = [];
+      tarjetas.forEach(function (d) {
+        var padre = d.parentNode, g = null;
+        for (var k = 0; k < grupos.length; k++) if (grupos[k].padre === padre) g = grupos[k];
+        if (!g) { g = { padre: padre, items: [] }; grupos.push(g); }
+        g.items.push(d);
+      });
+      grupos.forEach(function (g) {
+        g.items.forEach(function (d, i) {
+          if (!d.dataset.tocado) { d.open = (i === 0); d.dataset.tocado = '1'; }
+        });
       });
     }
 
