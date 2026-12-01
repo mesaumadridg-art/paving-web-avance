@@ -259,11 +259,11 @@ document.querySelector('.burger').addEventListener('click', () => {
         btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'seguir-btn';
-        btn.textContent = 'Seguir leyendo';
+        btn.textContent = 'Seguir leyendo \u2193';
         btn.setAttribute('aria-expanded', 'false');
         btn.addEventListener('click', function () {
           var abierto = p.classList.toggle('abierto');
-          btn.textContent = abierto ? 'Leer menos' : 'Seguir leyendo';
+          btn.textContent = abierto ? 'Leer menos \u2191' : 'Seguir leyendo \u2193';
           btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
         });
         p.parentNode.insertBefore(btn, p.nextSibling);
