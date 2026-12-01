@@ -233,3 +233,45 @@ document.querySelector('.burger').addEventListener('click', () => {
     revisar();
     window.addEventListener('scroll', revisar, { passive: true });
   })();
+
+  /* ---------- lectura compacta en celular ---------- */
+  (function () {
+    var compacto = window.matchMedia('(max-width: 760px)');
+    var tarjetas = [].slice.call(document.querySelectorAll('details.div-card'));
+
+    function acordeon() {
+      tarjetas.forEach(function (d, i) {
+        if (!compacto.matches) { d.open = true; delete d.dataset.tocado; return; }
+        if (!d.dataset.tocado) { d.open = (i === 0); d.dataset.tocado = '1'; }
+      });
+    }
+
+    function plegables() {
+      [].slice.call(document.querySelectorAll('.seguible')).forEach(function (p) {
+        var btn = p.nextElementSibling;
+        var tiene = btn && btn.classList && btn.classList.contains('seguir-btn');
+        if (!compacto.matches) {
+          p.classList.remove('abierto');
+          if (tiene) { btn.parentNode.removeChild(btn); }
+          return;
+        }
+        if (tiene) return;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'seguir-btn';
+        btn.textContent = 'Seguir leyendo';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', function () {
+          var abierto = p.classList.toggle('abierto');
+          btn.textContent = abierto ? 'Leer menos' : 'Seguir leyendo';
+          btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        });
+        p.parentNode.insertBefore(btn, p.nextSibling);
+      });
+    }
+
+    function aplicar() { acordeon(); plegables(); }
+    aplicar();
+    if (compacto.addEventListener) compacto.addEventListener('change', aplicar);
+    else if (compacto.addListener) compacto.addListener(aplicar);
+  })();

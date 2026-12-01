@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=202611292137">
+<link rel="stylesheet" href="css/estilos.css?v=202611292340">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -78,7 +78,7 @@
     <div class="sec-head rv">
       <div class="eyebrow">La firma</div>
       <h2>Ingeniería civil con criterio,<br>respaldada por datos.</h2>
-      <p class="lead">Cada proyecto presenta condiciones únicas y requiere soluciones adaptadas a su
+      <p class="lead seguible">Cada proyecto presenta condiciones únicas y requiere soluciones adaptadas a su
         contexto. Integramos experiencia de campo, análisis técnico y tecnologías avanzadas para evaluar,
         diseñar, supervisar y gestionar infraestructura con decisiones sustentadas en evidencia verificable.</p>
     </div>
@@ -125,9 +125,12 @@
         infraestructura durante todo su ciclo de vida.</p>
     </div>
     <div class="divid" id="servicios">
-      <article class="div-card rv">
-        <div class="n">DIVISIÓN 01</div>
-        <h3>Pavimentos y materiales</h3>
+      <details class="div-card rv" open>
+        <summary>
+          <div class="n">DIVISIÓN 01</div>
+          <h3>Pavimentos y materiales</h3>
+          <span class="plegar" aria-hidden="true"></span>
+        </summary>
         <p>Diseño, evaluación y gestión de pavimentos para carreteras, aeropuertos, parques industriales
           y desarrollo urbano, incorporando criterios de desempeño, costos de ciclo de vida y estrategias
           de rehabilitación.</p>
@@ -139,10 +142,13 @@
           <span>PCI e IRI</span><span>Evaluación digital de pavimentos</span>
           <span>Rehabilitación vial</span><span>Supervisión de obras</span>
         </div>
-      </article>
-      <article class="div-card rv">
-        <div class="n">DIVISIÓN 02</div>
-        <h3>Geotecnia y estabilidad</h3>
+      </details>
+      <details class="div-card rv" open>
+        <summary>
+          <div class="n">DIVISIÓN 02</div>
+          <h3>Geotecnia y estabilidad</h3>
+          <span class="plegar" aria-hidden="true"></span>
+        </summary>
         <p>Investigación geotécnica y análisis de estabilidad para reducir riesgos e incrementar el
           desempeño de la infraestructura.</p>
         <div class="caps">
@@ -152,10 +158,13 @@
           <span>Mejoramiento de fundaciones</span>
           <span>Estabilización de suelos</span>
         </div>
-      </article>
-      <article class="div-card rv">
-        <div class="n">DIVISIÓN 03</div>
-        <h3>Ingeniería de tránsito y movilidad</h3>
+      </details>
+      <details class="div-card rv" open>
+        <summary>
+          <div class="n">DIVISIÓN 03</div>
+          <h3>Ingeniería de tránsito y movilidad</h3>
+          <span class="plegar" aria-hidden="true"></span>
+        </summary>
         <p>Caracterización del tránsito, evaluación operacional y modelación dinámica para apoyar el
           diseño, la planificación y la gestión de corredores viales.</p>
         <div class="caps">
@@ -165,10 +174,13 @@
           <span>Simulación y operación vial</span>
           <span>Conteos automáticos</span><span>Analítica de movilidad</span>
         </div>
-      </article>
-      <article class="div-card rv">
-        <div class="n">DIVISIÓN 04</div>
-        <h3>Diseño geométrico y geotécnico en vías</h3>
+      </details>
+      <details class="div-card rv" open>
+        <summary>
+          <div class="n">DIVISIÓN 04</div>
+          <h3>Diseño geométrico y geotécnico en vías</h3>
+          <span class="plegar" aria-hidden="true"></span>
+        </summary>
         <p>La geometría traduce el tránsito y el terreno en una vía construible. Cada radio, carril y
           acceso se verifica contra el vehículo de diseño y la norma aplicable.</p>
         <div class="caps">
@@ -178,10 +190,13 @@
           <span>Intersecciones</span><span>Muros de contención</span>
           <span>Diseño de estacionamientos</span>
         </div>
-      </article>
-      <article class="div-card rv">
-        <div class="n">DIVISIÓN 05</div>
-        <h3>Topografía e infraestructura</h3>
+      </details>
+      <details class="div-card rv" open>
+        <summary>
+          <div class="n">DIVISIÓN 05</div>
+          <h3>Topografía e infraestructura</h3>
+          <span class="plegar" aria-hidden="true"></span>
+        </summary>
         <p>El levantamiento es el punto de partida de cualquier modelo. Lo llevamos a nube de puntos, a
           modelo digital del terreno y a decisiones de movimiento de tierras y drenaje.</p>
         <div class="caps">
@@ -191,10 +206,13 @@
           <span>Movimiento de tierras</span><span>Drenajes</span>
           <span>Diseño de rasantes</span>
         </div>
-      </article>
-      <article class="div-card rv">
-        <div class="n">DIVISIÓN 06</div>
-        <h3>Gestión de activos e infraestructura digital</h3>
+      </details>
+      <details class="div-card rv" open>
+        <summary>
+          <div class="n">DIVISIÓN 06</div>
+          <h3>Gestión de activos e infraestructura digital</h3>
+          <span class="plegar" aria-hidden="true"></span>
+        </summary>
         <p>Monitoreo, evaluación y análisis avanzado de infraestructura mediante herramientas digitales,
           instrumentación y gestión basada en datos.</p>
         <div class="caps">
@@ -204,7 +222,7 @@
           <span>Gestión vial e índices económicos de tráfico HDM-4</span>
           <span>Inteligencia artificial aplicada a infraestructura</span><span>Analítica de infraestructura</span>
         </div>
-      </article>
+      </details>
     </div>
   </div>
 </section>
@@ -348,7 +366,7 @@
     <div class="sec-head rv">
       <div class="eyebrow">Diseño geométrico y operación vehicular</div>
       <h2>Radios de giro<br>con criterio operacional.</h2>
-      <p class="lead">La geometría de una vía debe responder a las características de los vehículos que
+      <p class="lead seguible">La geometría de una vía debe responder a las características de los vehículos que
         la utilizan. Mediante análisis de trayectorias y simulación vehicular evaluamos maniobras,
         accesos, intersecciones, terminales y zonas de carga para verificar condiciones operativas y
         validar soluciones geométricas antes de su construcción. Cierre el empalme y vea en rojo dónde
@@ -431,7 +449,7 @@
     <div class="sec-head rv">
       <div class="eyebrow">Evaluación de pavimentos</div>
       <h2>Entender el deterioro<br>antes de intervenir.</h2>
-      <p class="lead">La evaluación de pavimentos requiere diferenciar causas, niveles de severidad y
+      <p class="lead seguible">La evaluación de pavimentos requiere diferenciar causas, niveles de severidad y
         riesgos asociados. Integramos levantamientos de campo, análisis digital de información e
         ingeniería de pavimentos para clasificar deterioros, priorizar intervenciones y optimizar
         inversiones de mantenimiento y rehabilitación.</p>
@@ -492,7 +510,7 @@
     <div class="sec-head rv">
       <div class="eyebrow">Ingeniería aplicada</div>
       <h2>Cada proyecto tiene<br>condicionantes distintas.</h2>
-      <p class="lead">Las soluciones de ingeniería deben responder a las características particulares del
+      <p class="lead seguible">Las soluciones de ingeniería deben responder a las características particulares del
         terreno, el tránsito, la infraestructura existente y los objetivos de cada proyecto. Integramos
         análisis técnico, experiencia de campo y tecnologías avanzadas para desarrollar soluciones
         optimizadas, orientadas al desempeño de largo plazo.</p>
@@ -611,9 +629,9 @@
   </div>
 </footer>
 
-<script src="js/app.js?v=202611292137"></script>
-<script src="js/giro2.js?v=202611292137"></script>
-<script src="js/paquete.js?v=202611292137"></script>
-<script src="js/cuenca.js?v=202611292137"></script>
+<script src="js/app.js?v=202611292340"></script>
+<script src="js/giro2.js?v=202611292340"></script>
+<script src="js/paquete.js?v=202611292340"></script>
+<script src="js/cuenca.js?v=202611292340"></script>
 </body>
 </html>
