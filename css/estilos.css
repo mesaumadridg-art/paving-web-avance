@@ -876,3 +876,7 @@ dialog.visor-foto .cerrar:hover{background:rgba(255,255,255,.14)}
   .normas>.caps{padding-bottom:16px}
   .gal .foto .lupa{display:grid}
 }
+
+/* la cabecera fija no debe tapar el titulo al saltar a una seccion */
+section[id],h2[id]{scroll-margin-top:92px}
+@media (max-width:760px){ section[id],h2[id]{scroll-margin-top:78px} }
