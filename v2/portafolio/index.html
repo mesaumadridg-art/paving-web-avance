@@ -297,37 +297,23 @@
       cont.appendChild(hoja);
     });
 
-    // relacion de la pagina (1360 x 1760)
-    const ratio = meta.ancho / meta.alto;
+    // la pagina se dibuja a un tamano base FIJO (600 x 776) y luego se escala
+    // con CSS. Asi el libro se arma una sola vez y al cambiar de tamano o entrar
+    // en pantalla completa solo cambia el factor: nunca se reconstruye, nunca
+    // se pierden las imagenes.
+    const PAG_W = 600;
+    const PAG_H = Math.round(PAG_W * meta.alto / meta.ancho);
 
-    // tamano de UNA pagina segun el espacio real; nunca mayor que la caja
-    function medir() {
-      const caja = lienzo.getBoundingClientRect();
-      const doble = window.innerWidth > 760;
-
-      // topes duros tomados del viewport: aunque el contenedor mida mal,
-      // el libro no puede pasarse de la pantalla
-      const altoMax  = Math.max(160, window.innerHeight - 26);
-      const anchoMax = Math.max(120, (window.innerWidth - 30) / (doble ? 2 : 1));
-
-      // y ademas lo que quepa en el lienzo, por si acaso
-      const anchoCaja = (caja.width  - 22) / (doble ? 2 : 1);
-      const altoCaja  = caja.height - 22;
-
-      let w = Math.min(anchoMax, Math.max(120, anchoCaja));
-      let h = w / ratio;
-      const techo = Math.min(altoMax, altoCaja);
-      if (h > techo) { h = Math.max(120, techo); w = h * ratio; }
-      return { w: Math.floor(w), h: Math.floor(h), doble: doble };
-    }
-
-    let m = medir();
-    cont.style.width  = (m.doble ? m.w * 2 : m.w) + 'px';
-    cont.style.height = m.h + 'px';
+    // en pantalla angosta el libro es de UNA pagina; en escritorio, de dos.
+    // el ancho del contenedor es lo que decide cuantas paginas muestra.
+    const esAngosto = () => window.innerWidth <= 760;
+    cont.style.width  = (esAngosto() ? PAG_W : PAG_W * 2) + 'px';
+    cont.style.height = PAG_H + 'px';
+    cont.style.transformOrigin = 'center center';
 
     flip = new St.PageFlip(cont, {
-      width: m.w,
-      height: m.h,
+      width: PAG_W,
+      height: PAG_H,
       size: 'fixed',
       showCover: true,
       usePortrait: true,
@@ -344,6 +330,16 @@
     });
 
     flip.loadFromHTML(cont.querySelectorAll('.hoja'));
+
+    // escala el libro para que quepa entero, sin reconstruirlo
+    function ajustar() {
+      const dispW = Math.max(120, lienzo.clientWidth  - 16);
+      const dispH = Math.max(160, lienzo.clientHeight - 16);
+      const ancho = cont.offsetWidth  || PAG_W * 2;
+      const alto  = cont.offsetHeight || PAG_H;
+      const k = Math.min(dispW / ancho, dispH / alto);
+      cont.style.transform = 'scale(' + k.toFixed(4) + ')';
+    }
 
     const total = urls.length;
     const contador = document.getElementById('contador');
@@ -384,8 +380,11 @@
     setTimeout(sincronizar, 120);
     if (window.mostrarControles) window.mostrarControles();
 
-    // expuesto para pruebas y para que el resize pueda rearmar
-    window.PAVING = { flip: flip, meta: meta, urls: urls, tam: m, medir: medir };
+    ajustar();
+
+    // expuesto para pruebas y para depurar
+    window.PAVING = { flip: flip, meta: meta, urls: urls, ajustar: ajustar,
+                      angosto: esAngosto() };
   }
 
   form.addEventListener('submit', (e) => {
@@ -407,26 +406,30 @@
   ['mousemove','mousedown','touchstart','keydown','wheel'].forEach((ev) =>
     window.addEventListener(ev, window.mostrarControles, { passive:true }));
 
-  // rearmar el libro cuando cambia el tamano de la ventana (una sola vez)
+  // al cambiar el tamano solo se reescala: no se destruye ni se reconstruye nada
   let temporizador = null;
-  const rearmar = () => {
+  const reescalar = () => {
     clearTimeout(temporizador);
     temporizador = setTimeout(() => {
       const api = window.PAVING;
-      if (!api || !api.medir) return;
-      const n = api.medir();
-      const a = api.tam;
-      if (!a || (n.w === a.w && n.h === a.h && n.doble === a.doble)) return;
-      const pagina = api.flip.getCurrentPageIndex();
-      const todas = api.urls;
-      try { api.flip.destroy(); } catch (err) {}
-      montar(todas);
-      setTimeout(() => { try { window.PAVING.flip.flip(pagina); } catch (err) {} }, 80);
-    }, 260);
+      if (!api) return;
+      const ahoraAngosto = window.innerWidth <= 760;
+      if (api.angosto !== ahoraAngosto) {
+        // cambio de modo: hay que rearmar una vez, conservando la pagina
+        const pagina = api.flip.getCurrentPageIndex();
+        const todas = api.urls;
+        try { api.flip.destroy(); } catch (e) {}
+        montar(todas);
+        setTimeout(() => { try { window.PAVING.flip.flip(pagina); } catch (e) {} }, 90);
+      } else {
+        api.ajustar();
+      }
+    }, 140);
   };
 
-  window.addEventListener('resize', rearmar);
-  document.addEventListener('fullscreenchange', () => setTimeout(rearmar, 340));
+  window.addEventListener('resize', reescalar);
+  document.addEventListener('fullscreenchange', () => setTimeout(reescalar, 120));
+  window.addEventListener('orientationchange', () => setTimeout(reescalar, 240));
 })();
 </script>
 </body>
