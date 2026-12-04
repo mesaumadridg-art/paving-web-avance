@@ -81,7 +81,7 @@
     background:rgba(11,11,12,.78);
     backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(42,42,46,.85);
-    transition:opacity .38s ease, transform .38s ease;
+    transition:opacity .26s ease, transform .26s ease;
   }
   footer.libro, header.libro{ will-change:opacity }
   body.leyendo header.libro{ opacity:0; transform:translateY(-100%); pointer-events:none }
@@ -114,7 +114,7 @@
     background:rgba(11,11,12,.78);
     backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
     border-top:1px solid rgba(42,42,46,.85);
-    transition:opacity .38s ease, transform .38s ease;
+    transition:opacity .26s ease, transform .26s ease;
   }
   footer.libro button{
     background:transparent; border:1px solid var(--borde); color:var(--texto);
@@ -401,7 +401,7 @@
   window.mostrarControles = () => {
     document.body.classList.remove('leyendo');
     clearTimeout(ocultar);
-    ocultar = setTimeout(() => document.body.classList.add('leyendo'), 2800);
+    ocultar = setTimeout(() => document.body.classList.add('leyendo'), 1200);
   };
   ['mousemove','mousedown','touchstart','keydown','wheel'].forEach((ev) =>
     window.addEventListener(ev, window.mostrarControles, { passive:true }));
