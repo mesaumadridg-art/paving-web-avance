@@ -288,6 +288,10 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .g-a{grid-column:span 3;aspect-ratio:4/3}
 .g-b{grid-column:span 3;aspect-ratio:4/3}
 .g-c{grid-column:span 2;aspect-ratio:1/1}
+/* la foto del aforo es 4:3 en un marco cuadrado: se corre a la izquierda
+   para no perder el equipo, que esta en ese borde */
+.foto.g-c img{object-position:24% center}
+
 .g-d{grid-column:span 2;aspect-ratio:1/1}
 .g-e{grid-column:span 2;aspect-ratio:1/1}
 
