@@ -93,6 +93,7 @@
   #lienzo{
     flex:1 1 auto; display:flex; align-items:center; justify-content:center;
     padding:16px 14px; min-height:0; position:relative; overflow:hidden;
+    max-height:calc(100vh - 132px);
   }
   /* el tamano lo fija el JS desde el espacio real disponible */
   #libro{position:relative; margin:0 auto; flex:0 0 auto}
@@ -291,12 +292,21 @@
     // tamano de UNA pagina segun el espacio real; nunca mayor que la caja
     function medir() {
       const caja = lienzo.getBoundingClientRect();
-      const dispW = Math.max(140, caja.width  - 28);
-      const dispH = Math.max(180, caja.height - 32);
       const doble = window.innerWidth > 760;
-      let w = doble ? dispW / 2 : dispW;
+
+      // topes duros tomados del viewport: aunque el contenedor mida mal,
+      // el libro no puede pasarse de la pantalla
+      const altoMax  = Math.max(160, window.innerHeight - 168);
+      const anchoMax = Math.max(120, (window.innerWidth - 44) / (doble ? 2 : 1));
+
+      // y ademas lo que quepa en el lienzo, por si acaso
+      const anchoCaja = (caja.width  - 28) / (doble ? 2 : 1);
+      const altoCaja  = caja.height - 32;
+
+      let w = Math.min(anchoMax, Math.max(120, anchoCaja));
       let h = w / ratio;
-      if (h > dispH) { h = dispH; w = h * ratio; }
+      const techo = Math.min(altoMax, altoCaja);
+      if (h > techo) { h = Math.max(120, techo); w = h * ratio; }
       return { w: Math.floor(w), h: Math.floor(h), doble: doble };
     }
 
