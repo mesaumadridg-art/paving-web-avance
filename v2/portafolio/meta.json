@@ -1,0 +1,41 @@
+{
+ "paginas": 24,
+ "ancho": 1360,
+ "alto": 1760,
+ "iter": 310000,
+ "salt": "PAVING-2026-portafolio",
+ "indice": [
+  {
+   "t": "Portada",
+   "p": 1
+  },
+  {
+   "t": "Índice",
+   "p": 2
+  },
+  {
+   "t": "La firma",
+   "p": 3
+  },
+  {
+   "t": "Capacidades",
+   "p": 4
+  },
+  {
+   "t": "¿A quién brindamos nuestros servicios?",
+   "p": 10
+  },
+  {
+   "t": "Proyectos",
+   "p": 11
+  },
+  {
+   "t": "Otras obras ejecutadas",
+   "p": 23
+  },
+  {
+   "t": "Cierre",
+   "p": 24
+  }
+ ]
+}

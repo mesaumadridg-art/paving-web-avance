@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Portafolio · PAVING</title>
+<link rel="icon" href="../assets/favicon.png">
+<style>
+  :root{
+    --ambar:#FBB03B; --negro:#0B0B0C; --panel:#141416; --borde:#2A2A2E;
+    --texto:#EDEBE7; --tenue:#8C8A85;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:var(--negro); color:var(--texto);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    overflow:hidden;
+  }
+
+  /* ---------- puerta ---------- */
+  #puerta{
+    position:fixed; inset:0; z-index:40; display:flex;
+    align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(120% 90% at 50% 0%, #17171A 0%, var(--negro) 70%);
+  }
+  #puerta.oculta{display:none}
+  .caja{width:100%; max-width:390px; text-align:center}
+  .marca{
+    font-size:13px; letter-spacing:.34em; text-transform:uppercase;
+    color:var(--ambar); font-weight:600; margin:0 0 6px;
+  }
+  .fleco{width:44px;height:2px;background:var(--ambar);margin:18px auto 26px}
+  h1{font-size:clamp(24px,5vw,31px); line-height:1.18; margin:0 0 10px; font-weight:600; letter-spacing:-.02em}
+  .sub{color:var(--tenue); font-size:14.5px; line-height:1.55; margin:0 0 30px}
+  label{display:block; text-align:left; font-size:11.5px; letter-spacing:.16em;
+        text-transform:uppercase; color:var(--tenue); margin-bottom:8px}
+  input[type=password]{
+    width:100%; padding:15px 16px; font-size:16px; font-family:inherit;
+    background:var(--panel); border:1px solid var(--borde); color:var(--texto);
+    border-radius:3px; outline:none; transition:border-color .18s;
+  }
+  input[type=password]:focus{border-color:var(--ambar)}
+  button#entrar{
+    width:100%; margin-top:14px; padding:15px 16px; font-size:14px; font-weight:600;
+    letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+    background:var(--ambar); color:#0B0B0C; border:0; border-radius:3px;
+    transition:opacity .18s;
+  }
+  button#entrar:hover{opacity:.88}
+  button#entrar:disabled{opacity:.45; cursor:default}
+  .error{
+    margin-top:16px; font-size:13.5px; color:#E8756A; min-height:20px;
+    opacity:0; transition:opacity .2s;
+  }
+  .error.visible{opacity:1}
+  .pie-puerta{margin-top:34px; font-size:11.5px; color:#5E5C58; letter-spacing:.05em}
+
+  /* ---------- carga ---------- */
+  #cargando{position:fixed; inset:0; z-index:45; display:none;
+            align-items:center; justify-content:center; flex-direction:column;
+            background:var(--negro); gap:20px}
+  #cargando.visible{display:flex}
+  .barra{width:min(280px,70vw); height:2px; background:var(--borde); overflow:hidden}
+  .barra i{display:block; height:100%; width:0; background:var(--ambar);
+           transition:width .25s ease}
+  #cargando p{margin:0; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--tenue)}
+
+  /* ---------- libro ---------- */
+  #escena{position:fixed; inset:0; display:none; flex-direction:column}
+  #escena.visible{display:flex}
+  header.libro{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; border-bottom:1px solid var(--borde); flex:0 0 auto;
+    gap:12px;
+  }
+  .logo-libro{display:flex; align-items:center; gap:10px; font-size:12.5px;
+              letter-spacing:.2em; text-transform:uppercase; color:var(--tenue)}
+  .logo-libro b{color:var(--ambar); font-weight:600}
+  .acciones{display:flex; align-items:center; gap:6px}
+  .acciones button, .acciones select{
+    background:transparent; border:1px solid var(--borde); color:var(--texto);
+    padding:8px 12px; font-size:12.5px; font-family:inherit; cursor:pointer;
+    border-radius:2px; transition:border-color .16s, color .16s;
+  }
+  .acciones button:hover, .acciones select:hover{border-color:var(--ambar); color:var(--ambar)}
+  .acciones select{max-width:150px}
+
+  #lienzo{
+    flex:1 1 auto; display:flex; align-items:center; justify-content:center;
+    padding:22px 14px; min-height:0; position:relative;
+  }
+  #libro{position:relative}
+  .hoja{background:#fff; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.55)}
+  .hoja img{display:block; width:100%; height:100%; object-fit:contain; background:#fff}
+
+  footer.libro{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+    gap:18px; padding:13px 18px; border-top:1px solid var(--borde);
+  }
+  footer.libro button{
+    background:transparent; border:1px solid var(--borde); color:var(--texto);
+    width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:16px;
+    display:grid; place-items:center; transition:border-color .16s, color .16s;
+  }
+  footer.libro button:hover{border-color:var(--ambar); color:var(--ambar)}
+  footer.libro button:disabled{opacity:.3; cursor:default; border-color:var(--borde); color:var(--texto)}
+  #contador{font-size:12.5px; letter-spacing:.14em; color:var(--tenue); min-width:82px; text-align:center}
+  #pista{position:absolute; bottom:8px; left:0; right:0; text-align:center;
+         font-size:11px; color:#5E5C58; letter-spacing:.06em; pointer-events:none;
+         transition:opacity .5s}
+  @media (max-width:700px){
+    .logo-libro span{display:none}
+    .acciones select{max-width:110px}
+    header.libro{padding:11px 12px}
+    footer.libro{padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PUERTA ============ -->
+<div id="puerta">
+  <div class="caja">
+    <p class="marca">PAVING</p>
+    <div class="fleco"></div>
+    <h1>Portafolio corporativo</h1>
+    <p class="sub">Este documento es privado. Escriba la clave que le compartieron para abrirlo.</p>
+    <form id="formClave" autocomplete="off">
+      <label for="clave">Clave de acceso</label>
+      <input id="clave" type="password" inputmode="text" autocomplete="off"
+             spellcheck="false" autocapitalize="off" placeholder="••••••••••••">
+      <button id="entrar" type="submit">Abrir el portafolio</button>
+    </form>
+    <div class="error" id="error"></div>
+    <p class="pie-puerta">© 2026 PAVING S. de R.L.</p>
+  </div>
+</div>
+
+<!-- ============ CARGA ============ -->
+<div id="cargando">
+  <div class="barra"><i id="progreso"></i></div>
+  <p id="estadoCarga">Descifrando</p>
+</div>
+
+<!-- ============ LIBRO ============ -->
+<div id="escena">
+  <header class="libro">
+    <div class="logo-libro"><b>PAVING</b><span>· Portafolio 2026</span></div>
+    <div class="acciones">
+      <select id="indice" aria-label="Ir a una sección"></select>
+      <button id="btnPantalla" title="Pantalla completa">⛶</button>
+    </div>
+  </header>
+  <div id="lienzo">
+    <div id="libro"></div>
+    <div id="pista">Arrastre la hoja o use las flechas</div>
+  </div>
+  <footer class="libro">
+    <button id="btnPrev" aria-label="Anterior">‹</button>
+    <span id="contador">1 / 24</span>
+    <button id="btnNext" aria-label="Siguiente">›</button>
+  </footer>
+</div>
+
+<script src="page-flip.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const puerta   = document.getElementById('puerta');
+  const form     = document.getElementById('formClave');
+  const input    = document.getElementById('clave');
+  const errorEl  = document.getElementById('error');
+  const cargando = document.getElementById('cargando');
+  const barra    = document.getElementById('progreso');
+  const estado   = document.getElementById('estadoCarga');
+  const escena   = document.getElementById('escena');
+
+  let meta = null;
+  let flip = null;
+
+  const fallo = (msg) => {
+    errorEl.textContent = msg;
+    errorEl.classList.add('visible');
+  };
+
+  const derivar = async (frase, salt, iter) => {
+    const base = await crypto.subtle.importKey(
+      'raw', new TextEncoder().encode(frase), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name:'PBKDF2', salt:new TextEncoder().encode(salt), iterations:iter, hash:'SHA-256' },
+      base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+  };
+
+  const descifrar = async (buffer, clave) => {
+    const iv    = new Uint8Array(buffer, 0, 12);
+    const datos = new Uint8Array(buffer, 12);
+    const claro = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, clave, datos);
+    return new Blob([claro], { type:'image/webp' });
+  };
+
+  async function abrir(frase) {
+    errorEl.classList.remove('visible');
+    form.querySelector('button').disabled = true;
+
+    try {
+      if (!meta) {
+        const r = await fetch('meta.json', { cache:'no-store' });
+        if (!r.ok) throw new Error('meta');
+        meta = await r.json();
+      }
+
+      estado.textContent = 'Verificando';
+      const clave = await derivar(frase, meta.salt, meta.iter);
+
+      // la primera pagina sirve de prueba: si la clave es mala, GCM falla aqui
+      let primera;
+      try {
+        const r1 = await fetch('p/p01.bin', { cache:'no-store' });
+        if (!r1.ok) throw new Error('red');
+        primera = await descifrar(await r1.arrayBuffer(), clave);
+      } catch (e) {
+        fallo('La clave no es correcta.');
+        form.querySelector('button').disabled = false;
+        input.select();
+        return;
+      }
+
+      puerta.classList.add('oculta');
+      cargando.classList.add('visible');
+
+      const total = meta.paginas;
+      const urls  = new Array(total);
+      urls[0] = URL.createObjectURL(primera);
+
+      let hechas = 1;
+      const pintar = () => {
+        barra.style.width = (hechas / total * 100).toFixed(0) + '%';
+        estado.textContent = 'Descifrando ' + hechas + ' de ' + total;
+      };
+      pintar();
+
+      // el resto en tandas de 4 para no ahogar la red en datos moviles
+      const resto = [];
+      for (let i = 2; i <= total; i++) resto.push(i);
+      for (let i = 0; i < resto.length; i += 4) {
+        const tanda = resto.slice(i, i + 4);
+        await Promise.all(tanda.map(async (n) => {
+          const r = await fetch('p/p' + String(n).padStart(2,'0') + '.bin', { cache:'no-store' });
+          urls[n-1] = URL.createObjectURL(await descifrar(await r.arrayBuffer(), clave));
+        }));
+        hechas += tanda.length;
+        pintar();
+      }
+
+      estado.textContent = 'Armando el libro';
+      montar(urls);
+      cargando.classList.remove('visible');
+      escena.classList.add('visible');
+
+    } catch (e) {
+      fallo('No se pudo abrir el portafolio. Revise la conexión.');
+      form.querySelector('button').disabled = false;
+    }
+  }
+
+  function montar(urls) {
+    const cont = document.getElementById('libro');
+    cont.innerHTML = '';
+    urls.forEach((u, i) => {
+      const hoja = document.createElement('div');
+      hoja.className = 'hoja';
+      const img = document.createElement('img');
+      img.src = u;
+      img.alt = 'Portafolio PAVING, página ' + (i+1);
+      hoja.appendChild(img);
+      cont.appendChild(hoja);
+    });
+
+    flip = new St.PageFlip(cont, {
+      width: 680, height: 880,
+      size: 'stretch',
+      minWidth: 260, maxWidth: 820,
+      minHeight: 340, maxHeight: 1060,
+      showCover: true,
+      usePortrait: true,
+      startZIndex: 0,
+      maxShadowOpacity: 0.42,
+      mobileScrollSupport: false,
+      swipeDistance: 26,
+      showPageCorners: true,
+      drawShadow: true,
+      flippingTime: 780,
+      useMouseEvents: true
+    });
+
+    flip.loadFromHTML(cont.querySelectorAll('.hoja'));
+
+    const total = urls.length;
+    const contador = document.getElementById('contador');
+    const prev = document.getElementById('btnPrev');
+    const next = document.getElementById('btnNext');
+
+    const sincronizar = () => {
+      const i = flip.getCurrentPageIndex() + 1;
+      contador.textContent = i + ' / ' + total;
+      prev.disabled = i <= 1;
+      next.disabled = i >= total;
+      if (i > 1) document.getElementById('pista').style.opacity = '0';
+    };
+
+    flip.on('flip', sincronizar);
+    prev.onclick = () => flip.flipPrev();
+    next.onclick = () => flip.flipNext();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft')  flip.flipPrev();
+      if (e.key === 'ArrowRight') flip.flipNext();
+    });
+
+    // indice
+    const sel = document.getElementById('indice');
+    sel.innerHTML = '<option value="">Ir a…</option>' +
+      meta.indice.map(x => '<option value="' + (x.p-1) + '">' + x.t + '</option>').join('');
+    sel.onchange = () => {
+      if (sel.value === '') return;
+      flip.flip(parseInt(sel.value, 10));
+      sel.value = '';
+    };
+
+    document.getElementById('btnPantalla').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    sincronizar();
+    setTimeout(sincronizar, 120);
+
+    // expuesto para pruebas y para depurar sin tocar el cierre
+    window.PAVING = { flip: flip, meta: meta, urls: urls };
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const frase = input.value.trim();
+    if (frase.length < 4) { fallo('Escriba la clave completa.'); return; }
+    abrir(frase);
+  });
+
+  input.addEventListener('input', () => errorEl.classList.remove('visible'));
+})();
+</script>
+</body>
+</html>
