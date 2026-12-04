@@ -89,9 +89,10 @@
 
   #lienzo{
     flex:1 1 auto; display:flex; align-items:center; justify-content:center;
-    padding:22px 14px; min-height:0; position:relative;
+    padding:16px 14px; min-height:0; position:relative; overflow:hidden;
   }
-  #libro{position:relative}
+  /* el tamano lo fija el JS desde el espacio real disponible */
+  #libro{position:relative; margin:0 auto; flex:0 0 auto}
   .hoja{background:#fff; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.55)}
   .hoja img{display:block; width:100%; height:100%; object-fit:contain; background:#fff}
 
@@ -256,9 +257,10 @@
       }
 
       estado.textContent = 'Armando el libro';
-      montar(urls);
+      // la escena se muestra ANTES de medir: oculta mide cero
       cargando.classList.remove('visible');
       escena.classList.add('visible');
+      montar(urls);
 
     } catch (e) {
       fallo('No se pudo abrir el portafolio. Revise la conexión.');
@@ -268,6 +270,7 @@
 
   function montar(urls) {
     const cont = document.getElementById('libro');
+    const lienzo = document.getElementById('lienzo');
     cont.innerHTML = '';
     urls.forEach((u, i) => {
       const hoja = document.createElement('div');
@@ -279,11 +282,29 @@
       cont.appendChild(hoja);
     });
 
+    // relacion de la pagina (1360 x 1760)
+    const ratio = meta.ancho / meta.alto;
+
+    // tamano de UNA pagina segun el espacio real; nunca mayor que la caja
+    function medir() {
+      const caja = lienzo.getBoundingClientRect();
+      const dispW = Math.max(140, caja.width  - 28);
+      const dispH = Math.max(180, caja.height - 32);
+      const doble = window.innerWidth > 760;
+      let w = doble ? dispW / 2 : dispW;
+      let h = w / ratio;
+      if (h > dispH) { h = dispH; w = h * ratio; }
+      return { w: Math.floor(w), h: Math.floor(h), doble: doble };
+    }
+
+    let m = medir();
+    cont.style.width  = (m.doble ? m.w * 2 : m.w) + 'px';
+    cont.style.height = m.h + 'px';
+
     flip = new St.PageFlip(cont, {
-      width: 680, height: 880,
-      size: 'stretch',
-      minWidth: 260, maxWidth: 820,
-      minHeight: 340, maxHeight: 1060,
+      width: m.w,
+      height: m.h,
+      size: 'fixed',
       showCover: true,
       usePortrait: true,
       startZIndex: 0,
@@ -337,8 +358,8 @@
     sincronizar();
     setTimeout(sincronizar, 120);
 
-    // expuesto para pruebas y para depurar sin tocar el cierre
-    window.PAVING = { flip: flip, meta: meta, urls: urls };
+    // expuesto para pruebas y para que el resize pueda rearmar
+    window.PAVING = { flip: flip, meta: meta, urls: urls, tam: m, medir: medir };
   }
 
   form.addEventListener('submit', (e) => {
@@ -349,6 +370,24 @@
   });
 
   input.addEventListener('input', () => errorEl.classList.remove('visible'));
+
+  // rearmar el libro cuando cambia el tamano de la ventana (una sola vez)
+  let temporizador = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => {
+      const api = window.PAVING;
+      if (!api || !api.medir) return;
+      const n = api.medir();
+      const a = api.tam;
+      if (!a || (n.w === a.w && n.h === a.h && n.doble === a.doble)) return;
+      const pagina = api.flip.getCurrentPageIndex();
+      const todas = api.urls;
+      try { api.flip.destroy(); } catch (err) {}
+      montar(todas);
+      setTimeout(() => { try { window.PAVING.flip.flip(pagina); } catch (err) {} }, 80);
+    }, 260);
+  });
 })();
 </script>
 </body>
