@@ -331,6 +331,8 @@
       size: 'fixed',
       showCover: true,
       usePortrait: true,
+      useCanvas: false,          // sin canvas: al cambiar de tamano no se quedan en negro
+      autoSize: false,
       startZIndex: 0,
       maxShadowOpacity: 0.42,
       mobileScrollSupport: false,
@@ -407,7 +409,7 @@
 
   // rearmar el libro cuando cambia el tamano de la ventana (una sola vez)
   let temporizador = null;
-  window.addEventListener('resize', () => {
+  const rearmar = () => {
     clearTimeout(temporizador);
     temporizador = setTimeout(() => {
       const api = window.PAVING;
@@ -421,7 +423,10 @@
       montar(todas);
       setTimeout(() => { try { window.PAVING.flip.flip(pagina); } catch (err) {} }, 80);
     }, 260);
-  });
+  };
+
+  window.addEventListener('resize', rearmar);
+  document.addEventListener('fullscreenchange', () => setTimeout(rearmar, 340));
 })();
 </script>
 </body>
