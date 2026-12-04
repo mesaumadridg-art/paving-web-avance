@@ -71,13 +71,21 @@
   #cargando p{margin:0; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--tenue)}
 
   /* ---------- libro ---------- */
-  #escena{position:fixed; inset:0; display:none; flex-direction:column}
-  #escena.visible{display:flex}
+  /* la escena ocupa TODO; el encabezado y el pie flotan encima y se esconden */
+  #escena{position:fixed; inset:0; display:none}
+  #escena.visible{display:block}
   header.libro{
+    position:fixed; top:0; left:0; right:0; z-index:12;
     display:flex; align-items:center; justify-content:space-between;
-    padding:14px 18px; border-bottom:1px solid var(--borde); flex:0 0 auto;
-    gap:12px;
+    padding:10px 16px; gap:12px;
+    background:rgba(11,11,12,.78);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(42,42,46,.85);
+    transition:opacity .38s ease, transform .38s ease;
   }
+  footer.libro, header.libro{ will-change:opacity }
+  body.leyendo header.libro{ opacity:0; transform:translateY(-100%); pointer-events:none }
+  body.leyendo footer.libro{ opacity:0; transform:translateY(100%); pointer-events:none }
   .logo-libro{display:flex; align-items:center; gap:10px; font-size:12.5px;
               letter-spacing:.2em; text-transform:uppercase; color:var(--tenue)}
   .logo-libro b{color:var(--ambar); font-weight:600}
@@ -91,9 +99,8 @@
   .acciones select{max-width:150px}
 
   #lienzo{
-    flex:1 1 auto; display:flex; align-items:center; justify-content:center;
-    padding:16px 14px; min-height:0; position:relative; overflow:hidden;
-    max-height:calc(100vh - 132px);
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    padding:10px; overflow:hidden;
   }
   /* el tamano lo fija el JS desde el espacio real disponible */
   #libro{position:relative; margin:0 auto; flex:0 0 auto}
@@ -101,8 +108,13 @@
   .hoja img{display:block; width:100%; height:100%; object-fit:contain; background:#fff}
 
   footer.libro{
-    flex:0 0 auto; display:flex; align-items:center; justify-content:center;
-    gap:18px; padding:13px 18px; border-top:1px solid var(--borde);
+    position:fixed; bottom:0; left:0; right:0; z-index:12;
+    display:flex; align-items:center; justify-content:center;
+    gap:18px; padding:9px 16px;
+    background:rgba(11,11,12,.78);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-top:1px solid rgba(42,42,46,.85);
+    transition:opacity .38s ease, transform .38s ease;
   }
   footer.libro button{
     background:transparent; border:1px solid var(--borde); color:var(--texto);
@@ -112,9 +124,8 @@
   footer.libro button:hover{border-color:var(--ambar); color:var(--ambar)}
   footer.libro button:disabled{opacity:.3; cursor:default; border-color:var(--borde); color:var(--texto)}
   #contador{font-size:12.5px; letter-spacing:.14em; color:var(--tenue); min-width:82px; text-align:center}
-  #pista{position:absolute; bottom:8px; left:0; right:0; text-align:center;
-         font-size:11px; color:#5E5C58; letter-spacing:.06em; pointer-events:none;
-         transition:opacity .5s}
+  .pista-pie{font-size:11px; color:#5E5C58; letter-spacing:.06em}
+  @media (max-width:560px){ .pista-pie{display:none} }
   @media (max-width:700px){
     .logo-libro span{display:none}
     .acciones select{max-width:110px}
@@ -160,9 +171,9 @@
   </header>
   <div id="lienzo">
     <div id="libro"></div>
-    <div id="pista">Arrastre la hoja o use las flechas</div>
   </div>
   <footer class="libro">
+    <span class="pista-pie">Arrastre la hoja</span>
     <button id="btnPrev" aria-label="Anterior">‹</button>
     <span id="contador">1 / 24</span>
     <button id="btnNext" aria-label="Siguiente">›</button>
@@ -296,12 +307,12 @@
 
       // topes duros tomados del viewport: aunque el contenedor mida mal,
       // el libro no puede pasarse de la pantalla
-      const altoMax  = Math.max(160, window.innerHeight - 168);
-      const anchoMax = Math.max(120, (window.innerWidth - 44) / (doble ? 2 : 1));
+      const altoMax  = Math.max(160, window.innerHeight - 26);
+      const anchoMax = Math.max(120, (window.innerWidth - 30) / (doble ? 2 : 1));
 
       // y ademas lo que quepa en el lienzo, por si acaso
-      const anchoCaja = (caja.width  - 28) / (doble ? 2 : 1);
-      const altoCaja  = caja.height - 32;
+      const anchoCaja = (caja.width  - 22) / (doble ? 2 : 1);
+      const altoCaja  = caja.height - 22;
 
       let w = Math.min(anchoMax, Math.max(120, anchoCaja));
       let h = w / ratio;
@@ -342,7 +353,6 @@
       contador.textContent = i + ' / ' + total;
       prev.disabled = i <= 1;
       next.disabled = i >= total;
-      if (i > 1) document.getElementById('pista').style.opacity = '0';
     };
 
     flip.on('flip', sincronizar);
@@ -370,6 +380,7 @@
 
     sincronizar();
     setTimeout(sincronizar, 120);
+    if (window.mostrarControles) window.mostrarControles();
 
     // expuesto para pruebas y para que el resize pueda rearmar
     window.PAVING = { flip: flip, meta: meta, urls: urls, tam: m, medir: medir };
@@ -383,6 +394,16 @@
   });
 
   input.addEventListener('input', () => errorEl.classList.remove('visible'));
+
+  // el encabezado y el pie se esconden mientras se lee, para dejar el alto libre
+  let ocultar = null;
+  window.mostrarControles = () => {
+    document.body.classList.remove('leyendo');
+    clearTimeout(ocultar);
+    ocultar = setTimeout(() => document.body.classList.add('leyendo'), 2800);
+  };
+  ['mousemove','mousedown','touchstart','keydown','wheel'].forEach((ev) =>
+    window.addEventListener(ev, window.mostrarControles, { passive:true }));
 
   // rearmar el libro cuando cambia el tamano de la ventana (una sola vez)
   let temporizador = null;
