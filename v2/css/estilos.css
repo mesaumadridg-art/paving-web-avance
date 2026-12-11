@@ -263,6 +263,26 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .visor-cap b{font-family:var(--f-mono);font-size:10.5px;color:var(--signal);letter-spacing:.12em;
   text-transform:uppercase;white-space:nowrap}
 
+/* la pantalla es lo que manda: la barra de controles se ancla al video, no al pie */
+.visor-pantalla{position:relative;line-height:0}
+
+/* visor vertical: video grabado en celular, dentro de un marco que no se desborda */
+.visor-vertical{max-width:400px;margin:0 auto}
+.visor-vertical video{aspect-ratio:9/16;-webkit-mask-image:none;mask-image:none}
+
+/* caso real dentro de proceso */
+.caso-bus{display:grid;grid-template-columns:1fr minmax(280px,400px);gap:clamp(24px,4vw,56px);
+  align-items:center;margin-top:clamp(38px,6vw,74px);padding-top:clamp(30px,4vw,52px);
+  border-top:1px solid rgba(255,255,255,.14)}
+.caso-bus h3{margin:0 0 14px;font-size:clamp(21px,2.5vw,30px);color:#fff;line-height:1.2}
+.caso-bus p{font-size:14.5px;color:#B6C0CA;line-height:1.66;max-width:52ch}
+.caso-bus .credito{display:block;margin-top:14px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.1em;color:#7E8B98;text-transform:uppercase}
+@media (max-width:900px){
+  .caso-bus{grid-template-columns:1fr}
+  .visor-vertical{max-width:340px;margin-top:22px}
+}
+
 /* ---------- proceso ---------- */
 .fases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);margin-top:10px}
 .fase{position:relative;padding-top:26px;border-top:2px solid rgba(255,255,255,.16)}

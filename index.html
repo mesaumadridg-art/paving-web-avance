@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=202612040930">
+<link rel="stylesheet" href="css/estilos.css?v=202612110723">
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -313,22 +313,24 @@
     </div>
 
     <div class="visor rv">
-      <video id="mdt" src="assets/mdt.mp4" poster="assets/mdt_poster.jpg"
-             preload="none" playsinline muted loop></video>
-      <div class="visor-hud"></div>
-      <div class="visor-tags">
-        <span class="on">MDT</span>
-        <span>Fotogrametría</span>
-        <span>Modelo 3D</span>
-      </div>
-      <div class="visor-bar">
-        <button class="visor-play" id="play" aria-label="Reproducir el modelo">
-          <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <div class="visor-track" id="track" role="slider" aria-label="Avance del modelo" tabindex="0">
-          <div class="visor-fill" id="fill"></div>
+      <div class="visor-pantalla">
+        <video id="mdt" src="assets/mdt.mp4" poster="assets/mdt_poster.jpg"
+               preload="none" playsinline muted loop></video>
+        <div class="visor-hud"></div>
+        <div class="visor-tags">
+          <span class="on">MDT</span>
+          <span>Fotogrametría</span>
+          <span>Modelo 3D</span>
         </div>
-        <div class="visor-time mono" id="tiempo">00:00 / 00:25</div>
+        <div class="visor-bar">
+          <button class="visor-play" aria-label="Reproducir el modelo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="visor-track" role="slider" aria-label="Avance del modelo" tabindex="0">
+            <div class="visor-fill"></div>
+          </div>
+          <div class="visor-time mono">00:00 / 00:25</div>
+        </div>
       </div>
       <div class="visor-cap">
         <p>Nube de puntos densificada convertida en malla con textura. Permite leer taludes, bancos y
@@ -375,6 +377,47 @@
         <h3>Trazado y estructura</h3>
         <p>Eje vial, radios de curvatura, drenaje y estructura de pavimento integrados al relieve real,
           con espesores verificados por cálculo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="caso-bus rv">
+      <div>
+        <div class="eyebrow">Del modelo a la operación</div>
+        <h3>El vehículo de diseño, sobre el terreno real.</h3>
+        <p>El modelo digital no se queda en la nube de puntos: sobre él se implanta el vehículo de
+          diseño y se comprueba si la maniobra cabe. Aquí, un bus de 15 m saliendo de un acceso
+          industrial hacia la carretera, en planta, en 3D frontal y en seguimiento.</p>
+        <p>La misma maniobra que resuelve el simulador de giros, pero medida sobre el relieve
+          levantado con dron.</p>
+        <span class="credito">Modelo Comil Campione 3.65 · CC BY 4.0</span>
+      </div>
+
+      <div class="visor visor-vertical">
+        <div class="visor-pantalla">
+          <video src="assets/bus15.mp4" poster="assets/bus15_poster.jpg"
+                 preload="none" playsinline muted loop></video>
+          <div class="visor-hud"></div>
+          <div class="visor-tags">
+            <span class="on">BUS 15 m</span>
+            <span>Implantación</span>
+            <span>3 vistas</span>
+          </div>
+          <div class="visor-bar">
+            <button class="visor-play" aria-label="Reproducir la maniobra del bus">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="visor-track" role="slider" aria-label="Avance del video" tabindex="0">
+              <div class="visor-fill"></div>
+            </div>
+            <div class="visor-time mono">00:00 / 00:38</div>
+          </div>
+        </div>
+        <div class="visor-cap">
+          <p>Ingreso implantado sobre el modelo del terreno: planta, 3D frontal y seguimiento desde atrás.</p>
+          <b>Salida hacia SPS</b>
+        </div>
       </div>
     </div>
   </div>
@@ -664,7 +707,7 @@
   <p class="pista">Toca la foto para ampliar &middot; desliza para recorrer</p>
 </dialog>
 
-<script src="js/app.js?v=202612032220"></script>
+<script src="js/app.js?v=202612110723"></script>
 <script src="js/giro2.js?v=202612032220"></script>
 <script src="js/paquete.js?v=202612032220"></script>
 <script src="js/cuenca.js?v=202612032220"></script>

@@ -16,61 +16,62 @@ const io = new IntersectionObserver((entradas) => {
 }, { threshold: .14, rootMargin: '0px 0px -60px 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-/* ---------------------------------------------------- 3. visor */
-const video = $('mdt'), play = $('play'), fill = $('fill'), track = $('track'), tiempo = $('tiempo');
+/* ---------------------------------------------------- 3. visores */
 const icoPlay = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 const icoPausa = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
 
-function pintarTiempo() {
-  const t = video.currentTime || 0;
-  const d = video.duration || 0;
-  const mm = s => String(Math.floor(s / 60)).padStart(2, '0');
-  const ss = s => String(Math.floor(s % 60)).padStart(2, '0');
-  tiempo.textContent = `${mm(t)}:${ss(t)} / ${mm(d)}:${ss(d)}`;
-  fill.style.width = d ? (t / d * 100) + '%' : '0%';
-}
+document.querySelectorAll('.visor').forEach(visor => {
+  const video  = visor.querySelector('video');
+  const play   = visor.querySelector('.visor-play');
+  const fill   = visor.querySelector('.visor-fill');
+  const track  = visor.querySelector('.visor-track');
+  const tiempo = visor.querySelector('.visor-tiempo');
+  if (!video || !play) return;
 
-play.addEventListener('click', () => {
-  if (video.paused) { video.play(); $('icoPlay').outerHTML = icoPausa.replace('<svg', '<svg id="icoPlay"'); }
-  else { video.pause(); $('icoPlay').outerHTML = icoPlay.replace('<svg', '<svg id="icoPlay"'); }
+  const pintar = () => {
+    const t = video.currentTime || 0;
+    const d = video.duration || 0;
+    const mm = s => String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = s => String(Math.floor(s % 60)).padStart(2, '0');
+    if (tiempo) tiempo.textContent = `${mm(t)}:${ss(t)} / ${mm(d)}:${ss(d)}`;
+    if (fill) fill.style.width = d ? (t / d * 100) + '%' : '0%';
+  };
+
+  const icono = pausado => { play.innerHTML = pausado ? icoPlay : icoPausa; };
+
+  play.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
+  video.addEventListener('timeupdate', pintar);
+  video.addEventListener('loadedmetadata', pintar);
+  video.addEventListener('play', () => icono(false));
+  video.addEventListener('pause', () => icono(true));
+  video.addEventListener('ended', () => icono(true));
+
+  if (track) {
+    const buscar = e => {
+      const r = track.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const p = Math.min(1, Math.max(0, x / r.width));
+      if (video.duration) video.currentTime = p * video.duration;
+      pintar();
+    };
+    let arrastrando = false;
+    track.addEventListener('pointerdown', e => { arrastrando = true; buscar(e); });
+    window.addEventListener('pointermove', e => { if (arrastrando) buscar(e); });
+    window.addEventListener('pointerup', () => { arrastrando = false; });
+  }
+
+  /* reproducción silenciosa al entrar en pantalla */
+  const ioAuto = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > .45) video.play().catch(() => {});
+      else if (!video.paused) video.pause();
+    });
+  }, { threshold: [0, .45, .8] });
+  ioAuto.observe(video);
 });
-video.addEventListener('timeupdate', pintarTiempo);
-video.addEventListener('loadedmetadata', pintarTiempo);
-video.addEventListener('play', () => { $('icoPlay').outerHTML = icoPausa.replace('<svg', '<svg id="icoPlay"'); });
-video.addEventListener('pause', () => { $('icoPlay').outerHTML = icoPlay.replace('<svg', '<svg id="icoPlay"'); });
-
-function buscar(e) {
-  const r = track.getBoundingClientRect();
-  const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-  const p = Math.min(1, Math.max(0, x / r.width));
-  if (video.duration) video.currentTime = p * video.duration;
-  pintarTiempo();
-}
-let arrastrando = false;
-track.addEventListener('pointerdown', e => { arrastrando = true; buscar(e); });
-window.addEventListener('pointermove', e => { if (arrastrando) buscar(e); });
-window.addEventListener('pointerup', () => { arrastrando = false; });
-
-/* carga diferida: el video solo se descarga cuando se va a ver */
-const ioV = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      video.preload = 'metadata';
-      if (!video.src) video.src = 'assets/mdt.mp4';
-      ioV.unobserve(video);
-    }
-  });
-}, { rootMargin: '240px' });
-ioV.observe(video);
-
-/* reproducción automática silenciosa al entrar en pantalla */
-const ioAuto = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting && e.intersectionRatio > .45) video.play().catch(() => {});
-    else if (!video.paused) video.pause();
-  });
-}, { threshold: [0, .45, .8] });
-ioAuto.observe(video);
 
 /* ---------------------------------------------------- 4. formulario */
 $('form').addEventListener('submit', e => {
