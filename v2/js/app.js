@@ -63,13 +63,25 @@ document.querySelectorAll('.visor').forEach(visor => {
     window.addEventListener('pointerup', () => { arrastrando = false; });
   }
 
-  /* reproducción silenciosa al entrar en pantalla */
+  /* carga en cuanto el visor asoma, para que el póster y el primer fotograma estén listos */
+  const ioCarga = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        video.preload = 'auto';
+        if (video.readyState === 0) video.load();
+        ioCarga.unobserve(video);
+      }
+    });
+  }, { rootMargin: '260px 0px' });
+  ioCarga.observe(video);
+
+  /* reproducción silenciosa cuando al menos una parte se ve: un visor alto nunca llega al 45 % */
   const ioAuto = new IntersectionObserver(es => {
     es.forEach(e => {
-      if (e.isIntersecting && e.intersectionRatio > .45) video.play().catch(() => {});
+      if (e.isIntersecting && e.intersectionRatio > .18) video.play().catch(() => {});
       else if (!video.paused) video.pause();
     });
-  }, { threshold: [0, .45, .8] });
+  }, { threshold: [0, .18, .35, .6] });
   ioAuto.observe(video);
 });
 

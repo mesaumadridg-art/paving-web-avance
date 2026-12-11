@@ -264,7 +264,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
   text-transform:uppercase;white-space:nowrap}
 
 /* la pantalla es lo que manda: la barra de controles se ancla al video, no al pie */
-.visor-pantalla{position:relative;line-height:0}
+.visor-pantalla{position:relative;line-height:0;background:#0A0F16 center/cover no-repeat}
 
 /* visor vertical: video grabado en celular, dentro de un marco que no se desborda */
 .visor-vertical{max-width:400px;margin:0 auto}
