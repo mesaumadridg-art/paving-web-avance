@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# El portafolio se abre con clave y no debe indexarse
+Disallow: /portafolio/
+Disallow: /v2/
+
+Sitemap: https://pavinghn.com/sitemap.xml
