@@ -331,6 +331,16 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
   border-radius:2px;transition:border-color .2s,background .2s}
 .form input:focus,.form textarea:focus,.form select:focus{
   outline:none;border-color:var(--signal);background:rgba(255,255,255,.1)}
+
+/* El desplegable se pinta con el motor del sistema: sin esto, las opciones
+   heredan texto blanco y caen sobre el fondo blanco del popup nativo. */
+.form select{color-scheme:dark}
+.form select option{
+  background-color:var(--night);color:var(--mineral);
+  font-family:var(--f-sans);font-size:14px}
+/* La opcion marcada la pinta el sistema y no admite color propio;
+   el resto y el hover si. */
+.form select option:hover{background-color:var(--petrol);color:#fff}
 .form textarea{min-height:96px;resize:vertical}
 .form .fila{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
