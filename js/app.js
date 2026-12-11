@@ -1,7 +1,7 @@
-/* PAVING · lógica del prototipo
+/* PAVING · lógica del sitio
    1. Aparición al desplazar
    2. Visor del modelo digital del terreno
-   3. Formulario de demostración
+   3. Formulario de contacto (POST a enviar.php)
    4. Progreso de lectura y aparición escalonada
    El calculador AASHTO vive en js/paquete.js (modelo 3D).
 */
@@ -86,12 +86,46 @@ document.querySelectorAll('.visor').forEach(visor => {
 });
 
 /* ---------------------------------------------------- 4. formulario */
-$('form').addEventListener('submit', e => {
-  e.preventDefault();
-  $('nota').textContent = 'Demostración: el formulario no envía datos. En la versión final ' +
-    'llegará al correo de la empresa con confirmación al usuario.';
-  $('nota').style.color = '#FBB03B';
-});
+const form = $('form');
+if (form) {
+  const nota = $('nota');
+  const boton = $('enviar');
+  const rotulo = boton ? boton.textContent : '';
+  const avisar = (texto, ok) => {
+    if (!nota) return;
+    nota.textContent = texto;
+    nota.style.color = ok ? '#FBB03B' : '#E4574C';
+  };
+
+  /* Si el navegador no ejecutó JS, el POST vuelve aquí con ?enviado=1 */
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('enviado')) avisar('Recibido. Le respondemos al correo que dejó.', true);
+  else if (qs.get('error')) avisar(qs.get('error'), false);
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
+    avisar('', true);
+
+    try {
+      const r = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      const d = await r.json();
+      avisar(d.mensaje || (d.ok ? 'Recibido.' : 'No se pudo enviar.'), !!d.ok);
+      if (d.ok) form.reset();
+    } catch (err) {
+      avisar('No pudimos conectar. Escríbanos a contacto@pavinghn.com.', false);
+    } finally {
+      if (boton) { boton.disabled = false; boton.textContent = rotulo; }
+    }
+  });
+}
 
 /* ---------------------------------------------------- menú móvil */
 document.querySelector('.burger').addEventListener('click', () => {
